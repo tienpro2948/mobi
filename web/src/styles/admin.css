@@ -1,0 +1,122 @@
+/* ===== Báo cáo ===== */
+.report-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.preset-row {
+  display: flex;
+  gap: 8px;
+}
+.date-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.date-field .form-input {
+  width: auto;
+  min-width: 150px;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.metric {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.metric-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.metric-label {
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.report-wide {
+  grid-column: 1 / -1;
+}
+.report-grid .section-h {
+  margin-bottom: 16px;
+}
+
+.bar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bar-list li {
+  display: grid;
+  grid-template-columns: 150px 1fr 44px;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.bar-track {
+  height: 10px;
+  overflow: hidden;
+  background: var(--paper-deep);
+  border-radius: 999px;
+}
+.bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--spruce);
+  border-radius: 999px;
+  transition: width 0.4s var(--ease-out);
+}
+.bar-value {
+  text-align: right;
+  font-weight: 600;
+}
+
+/* ===== Người dùng ===== */
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.notice-ok {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--spruce-soft);
+  color: var(--spruce-deep);
+  font-size: 14px;
+}
+
+@media (max-width: 980px) {
+  .report-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  .bar-list li {
+    grid-template-columns: 110px 1fr 40px;
+  }
+  .date-field .form-input {
+    min-width: 0;
+    flex: 1;
+  }
+}
