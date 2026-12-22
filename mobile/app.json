@@ -13,7 +13,9 @@
       "versionCode": 1
     },
     "plugins": [
-      "expo-notifications"
+      "expo-notifications",
+      "expo-font",
+      "expo-secure-store"
     ],
     "extra": {
       "eas": {
