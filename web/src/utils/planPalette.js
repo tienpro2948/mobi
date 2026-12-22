@@ -1,23 +1,19 @@
-// Mỗi trạng thái có màu mặt trên, mặt trái, mặt phải, màu mái, viền và chữ
+// Màu trạng thái dùng cho dấu, nhãn và chú thích. Màu viền là màu dấu trên nhà.
 export const PLAN_COLORS = {
-  available: { top: '#D7E8D3', left: '#B3CDAE', right: '#9CBB96', roofL: '#5F8A6E', roofR: '#7FA58C', stroke: '#3C7257', text: '#1F4636' },
-  reserved: { top: '#F4E7BF', left: '#E0CB8E', right: '#CDB673', roofL: '#9C7A2A', roofR: '#B99A4E', stroke: '#8C6D1F', text: '#5C4611' },
-  deposit: { top: '#F3D5C2', left: '#E2B39A', right: '#D29A7E', roofL: '#9B5434', roofR: '#B8785A', stroke: '#9B4B2A', text: '#6B3018' },
-  sold: { top: '#D5DBE0', left: '#B4BEC7', right: '#9AA6B1', roofL: '#5F6B75', roofR: '#7C8893', stroke: '#56626C', text: '#2F3A43' },
+  available: { top: '#dcefe3', stroke: '#2f7a55', text: '#1f5a3e' },
+  reserved: { top: '#f7ecc8', stroke: '#c9951f', text: '#7a5a0e' },
+  deposit: { top: '#f6dccb', stroke: '#c0673b', text: '#7e3c1d' },
+  sold: { top: '#dfe3e9', stroke: '#5f6b7a', text: '#3b4552' },
 };
 
 export const PLAN_GROUND = {
-  fill: '#DCE3D8',
-  stroke: '#B5C2B1',
-  road: '#9FB09B',
-  construction: '#E8E1CC',
-  constructionStroke: '#B9AC8A',
+  fill: '#dfe6ef',
+  stroke: '#b5c2b1',
+  road: '#9fb09b',
+  construction: '#e8e1cc',
+  constructionStroke: '#b9ac8a',
 };
 
-// Sân vườn trên mái biệt thự
-export const PLAN_GARDEN = { top: '#CFE3C2', left: '#9DBB8E', right: '#B4CFA5', stroke: '#5E7F55' };
-
-// Cụm máy, sân thượng, khối phụ trợ
-export const PLAN_MECH = { top: '#F1EEE4', left: '#D8D3C4', right: '#C6C0AE', stroke: '#8C8674' };
-
-export const PLAN_CRANE = '#C9A13B';
+export const PLAN_GARDEN = { top: '#cfe3c2', left: '#9dbb8e', right: '#b4cfa5', stroke: '#5e7f55' };
+export const PLAN_MECH = { top: '#f1eee4', left: '#d8d3c4', right: '#c6c0ae', stroke: '#8c8674' };
+export const PLAN_CRANE = '#c9a13b';

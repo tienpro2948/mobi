@@ -1,0 +1,64 @@
+/* ===== Chuyển động đáp lại thao tác của người dùng ===== */
+
+/* Thanh chọn trượt tới mục đang mở */
+.sidebar-nav { position: relative; }
+.sidebar-nav a { position: relative; z-index: 1; }
+.sidebar-nav a.active { background: transparent; box-shadow: none; color: var(--text); }
+.nav-pill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+  pointer-events: none;
+  transition: transform 0.42s var(--ease-out), height 0.42s var(--ease-out);
+}
+
+/* Nút: lún xuống khi bấm, sáng lên khi rê chuột */
+.btn {
+  transition: background 0.2s var(--ease-out), border-color 0.2s, color 0.2s, box-shadow 0.25s var(--ease-out), transform 0.12s var(--ease-out);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px -10px var(--accent); }
+.btn:active { transform: translateY(1px) scale(0.98); box-shadow: none; }
+.btn-danger:hover { box-shadow: 0 8px 20px -10px var(--danger); }
+.btn-outline:hover,
+.btn-ghost:hover { box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.35); }
+.btn:disabled:hover { transform: none; box-shadow: none; }
+
+/* Thẻ số liệu: nhô lên khi rê chuột, số viết bằng chữ mono */
+.tile { transition: transform 0.25s var(--ease-out), border-color 0.25s, box-shadow 0.25s; }
+.tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 14px 28px -18px var(--accent);
+}
+.tile strong {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.prop-table tbody tr { transition: background 0.15s; }
+
+/* Nút đổi giao diện: biểu tượng xoay khi đổi chế độ */
+.theme-btn .icon { animation: icon-turn 0.5s var(--ease-out); }
+@keyframes icon-turn {
+  from { transform: rotate(-120deg) scale(0.5); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Trang mới hiện lên nhẹ khi đổi mục menu */
+.page-enter { animation: page-in 0.35s var(--ease-out) both; }
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 760px) {
+  .nav-pill { display: none; }
+  .sidebar-nav a.active { background: var(--accent-soft); }
+}

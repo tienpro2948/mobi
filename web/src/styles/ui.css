@@ -1,0 +1,215 @@
+/* =========================================================
+   Giao diện mới: giữ bảng màu xanh và chế độ sáng/tối,
+   đổi bố cục, bề mặt và chi tiết
+   ========================================================= */
+
+body { background: var(--bg); }
+.app-main { background: transparent; }
+
+/* ----- Menu: thẻ nổi tách khỏi nền ----- */
+.sidebar {
+  position: sticky;
+  top: 12px;
+  height: calc(100vh - 24px);
+  margin: 12px 0 12px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--panel);
+  overflow: hidden;
+}
+.sidebar-brand { padding: 20px 18px 18px; border-bottom: 1px solid var(--border); }
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  box-shadow: 0 12px 24px -14px var(--accent);
+}
+.brand-name { font-size: 18px; }
+.sidebar-nav { position: relative; gap: 4px; padding: 14px 12px; }
+.sidebar-nav a { gap: 12px; padding: 11px 14px; border-radius: 14px; }
+.sidebar-nav a:hover { background: transparent; color: var(--text); }
+.sidebar-nav a.active { background: transparent; box-shadow: none; color: var(--text); font-weight: 600; }
+.sidebar-nav a.active .icon { color: var(--accent); }
+.sidebar-nav .icon { transition: transform 0.2s var(--ease-out), color 0.2s; }
+.sidebar-nav a:hover .icon { transform: translateX(2px); }
+.nav-pill { border-radius: 14px; background: var(--accent-soft); box-shadow: none; }
+
+/* ----- Thanh đầu trang: thẻ nổi ----- */
+.topbar {
+  margin: 12px 12px 0 0;
+  min-height: 66px;
+  padding: 0 18px 0 24px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--panel);
+}
+.topbar-date { font-size: 13.5px; font-weight: 500; }
+.avatar { width: 38px; height: 38px; border-radius: 13px; }
+.theme-btn { width: 42px; height: 42px; border-radius: 13px; }
+
+.page-content { max-width: 1280px; padding: 26px 28px 64px; }
+.page-title { font-size: 32px; font-weight: 800; letter-spacing: -0.035em; }
+.page-lead { font-size: 15px; }
+
+/* ----- Thẻ, số liệu, bảng ----- */
+.panel {
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 48px -36px rgba(5, 10, 25, 0.5);
+}
+.panel-head h2,
+.section-h { font-size: 17px; font-weight: 700; }
+.tiles { gap: 16px; }
+.tile { border-radius: 20px; padding: 18px 20px; }
+.tile-icon { width: 46px; height: 46px; border-radius: 14px; }
+.tile strong { font-size: 26px; }
+
+.plan-sheet { border-radius: 18px; padding: 16px; background-color: var(--bg-2); }
+.sheet-frame { border-radius: 10px; }
+
+.table-wrap {
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  overflow: hidden;
+}
+.prop-table th { background: transparent; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.prop-table td { padding: 15px 18px; }
+.prop-table tbody tr:hover { background: var(--accent-soft); }
+
+.btn { border-radius: 12px; min-height: 42px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); }
+.btn-outline,
+.btn-ghost,
+.btn-danger { box-shadow: none; }
+.form-input,
+.field input,
+.auth-input { border-radius: 12px; }
+.stamp,
+.chip,
+.interest { border-radius: 999px; }
+.kpi,
+.report-summary,
+.metric { border-radius: 18px; }
+
+/* ----- Mặt bằng 3D: màu theo chế độ sáng, tối và ban đêm ----- */
+.site-plan {
+  --pl-side: #c4cdda;
+  --pl-plate: #e4eaf2;
+  --pl-pad: #d7e7cf;
+  --pl-road: #c3ccd9;
+  --pl-road-line: #f6f8fb;
+  --pl-shadow: #14213d;
+  --pl-shadow-op: 0.2;
+  --pl-tag-bg: #ffffff;
+  --pl-tag-line: #bcc6d6;
+  --pl-tag-text: #18212f;
+  --pl-glass: #2c3f58;
+  --pl-glass-lit: #f6d98c;
+  --pl-lamp: #ffd98a;
+  --pl-trunk: #7a6248;
+  --pl-canopy: #7fae7a;
+  --pl-canopy-hi: #a9cc98;
+}
+[data-theme='dark'] .site-plan.plan-day,
+.site-plan.plan-dusk {
+  --pl-side: #0a1020;
+  --pl-pad: #223a3f;
+  --pl-road: #2a3850;
+  --pl-road-line: #46577a;
+  --pl-shadow: #000000;
+  --pl-shadow-op: 0.55;
+  --pl-tag-bg: #0e1420;
+  --pl-tag-line: #35435f;
+  --pl-tag-text: #e6ecf6;
+  --pl-glass: #1d2b42;
+  --pl-glass-lit: #ffd77f;
+}
+[data-theme='dark'] .site-plan.plan-day { --pl-plate: #1a2540; }
+.site-plan.plan-dusk { --pl-plate: #18223a; }
+
+.site-plan > polygon.pl-side { fill: var(--pl-side); }
+.site-plan > polygon.pl-plate { fill: var(--pl-plate); stroke: var(--pl-road); stroke-width: 1; }
+.site-plan .pl-pad { fill: var(--pl-pad); }
+.site-plan .pl-road { stroke: var(--pl-road); stroke-width: 9; stroke-linecap: round; }
+.site-plan .pl-road-line { stroke: var(--pl-road-line); stroke-width: 1; stroke-dasharray: 4 6; opacity: 0.8; }
+.site-plan .pl-shadow { fill: var(--pl-shadow); opacity: var(--pl-shadow-op); }
+.site-plan .pl-wall { stroke: rgba(12, 20, 36, 0.3); stroke-width: 0.6; stroke-linejoin: round; }
+.site-plan .pl-roof { stroke: rgba(12, 20, 36, 0.25); stroke-width: 0.6; stroke-linejoin: round; }
+.site-plan .pl-band { fill: rgba(255, 255, 255, 0.35); }
+.site-plan .pl-win { fill: var(--pl-glass); stroke: rgba(8, 14, 26, 0.4); stroke-width: 0.4; }
+.site-plan .pl-win-lit { fill: var(--pl-glass-lit); animation: pl-glow 5s ease-in-out infinite; }
+.site-plan .pl-shine { fill: rgba(255, 255, 255, 0.2); }
+.site-plan .pl-shopglass { fill: var(--pl-glass); stroke: rgba(8, 14, 26, 0.45); stroke-width: 0.5; }
+.site-plan .pl-awning { stroke: rgba(12, 20, 36, 0.3); stroke-width: 0.4; }
+.site-plan .pl-tile { stroke: rgba(12, 20, 36, 0.3); stroke-width: 0.6; fill: none; }
+.site-plan .pl-pergola { fill: rgba(12, 20, 36, 0.14); stroke: rgba(12, 20, 36, 0.4); stroke-width: 0.6; }
+.site-plan .pl-post { stroke: rgba(12, 20, 36, 0.55); stroke-width: 1.2; }
+.site-plan .pl-mast { stroke: #c9a13b; stroke-width: 2.4; stroke-linecap: round; }
+.site-plan .pl-rope { stroke: #5b5140; stroke-width: 0.8; stroke-dasharray: 2 2; }
+.site-plan .pl-hook { fill: #5b5140; }
+.site-plan .pl-trunk { stroke: var(--pl-trunk); stroke-width: 2; stroke-linecap: round; }
+.site-plan .pl-canopy { fill: var(--pl-canopy); stroke: rgba(10, 30, 20, 0.25); stroke-width: 0.5; }
+.site-plan .pl-canopy-hi { fill: var(--pl-canopy-hi); }
+.site-plan .pl-pole { stroke: #3c4a63; stroke-width: 1.4; }
+.site-plan .pl-lamp { fill: var(--pl-lamp); }
+.site-plan .pl-lamp-glow { fill: var(--pl-lamp); opacity: 0.2; }
+.site-plan .pl-lot { transition: transform 0.3s var(--ease-out); }
+.site-plan .pl-lot:hover { transform: translateY(-4px); }
+.site-plan .pl-tag-box { fill: var(--pl-tag-bg); stroke: var(--pl-tag-line); stroke-width: 1; }
+.site-plan .pl-label {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: var(--pl-tag-text);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+@keyframes pl-glow {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+/* ----- Trang đăng nhập: khung đêm và khung form ----- */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.8fr);
+  gap: 14px;
+  padding: 14px;
+  background: var(--bg);
+}
+.auth-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+  border-radius: 26px;
+  overflow: hidden;
+  color: #e6ecf6;
+  background-color: #0b1222;
+  background-image:
+    linear-gradient(rgba(107, 147, 245, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(107, 147, 245, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.auth-tagline { color: #c3cde1; }
+.auth-hint { color: #7f8ba3; }
+.auth-form-wrap {
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  background: var(--panel);
+}
+
+/* ----- Màn hình nhỏ ----- */
+@media (max-width: 860px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-plan { padding: 24px; }
+}
+@media (max-width: 760px) {
+  .sidebar { position: static; height: auto; margin: 12px; }
+  .topbar { margin: 0 12px; }
+  .page-content { padding: 20px 16px 40px; }
+  .page-title { font-size: 26px; }
+}

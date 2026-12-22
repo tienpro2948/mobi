@@ -7,8 +7,10 @@ export function getTheme() {
   return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
+// Đổi màu giao diện và báo cho biểu đồ đọc lại bảng màu
 export function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
+  window.dispatchEvent(new Event('themechange'));
 }
 
 export function toggleTheme() {

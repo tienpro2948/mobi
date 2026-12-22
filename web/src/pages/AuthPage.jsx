@@ -67,7 +67,7 @@ export default function AuthPage() {
       <section className="auth-plan">
         <div className="plan-camera" ref={cameraRef}>
           <div className="plan-float">
-            <SitePlan animated title="Mặt bằng minh họa các lô đất" />
+            <SitePlan animated variant="dusk" title="Mặt bằng minh họa các lô đất" />
           </div>
         </div>
         <p key={mode} className="auth-tagline">

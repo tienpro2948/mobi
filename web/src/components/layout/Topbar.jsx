@@ -42,7 +42,7 @@ export default function Topbar() {
           aria-label={isDark ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'}
           title={isDark ? 'Chế độ sáng' : 'Chế độ tối'}
         >
-          <Icon name={isDark ? 'sun' : 'moon'} size={18} />
+          <Icon key={theme} name={isDark ? 'sun' : 'moon'} size={18} />
         </button>
         <div className="user-chip">
           <span className="avatar">{initials(user.name)}</span>
