@@ -7,6 +7,7 @@ import { getErrorMessage } from '../api/client';
 import SitePlan from '../components/plan/SitePlan';
 import StatusLegend from '../components/plan/StatusLegend';
 import EmptyState from '../components/common/EmptyState';
+import Icon from '../components/common/Icon';
 import { OPEN_STAGES, ROLES, STAGE_LABELS, VIEWING_LABELS } from '../utils/constants';
 import { formatTime } from '../utils/format';
 
@@ -41,83 +42,57 @@ export default function DashboardPage() {
   const maxStage = Math.max(1, ...OPEN_STAGES.map((s) => summary.opportunities[s] || 0));
   const hasLots = Array.isArray(lots) && lots.length > 0;
 
+  const tiles = [
+    { label: 'Khách hàng', value: summary.customers, tone: 'blue', icon: 'user' },
+    { label: 'Lịch xem hôm nay', value: summary.viewingsToday, tone: 'amber', icon: 'calendar' },
+    { label: 'Cơ hội đang mở', value: openDeals, tone: 'jade', icon: 'funnel' },
+    isManager
+      ? { label: 'Phản hồi chưa đọc', value: summary.unreadFeedback, tone: 'clay', icon: 'message' }
+      : { label: 'Căn đang bán', value: summary.properties.available, tone: 'clay', icon: 'building' },
+  ];
+
   return (
     <>
       <h1 className="page-title">Xin chào, {user.name}</h1>
-      <p className="page-lead">Việc cần làm hôm nay và mặt bằng các lô.</p>
+      <p className="page-lead">
+        Hôm nay có {summary.viewingsToday} buổi xem và {openDeals} cơ hội đang mở.
+      </p>
+
+      <div className="tiles">
+        {tiles.map((t) => (
+          <div key={t.label} className={`tile tile-${t.tone}`}>
+            <span className="tile-icon">
+              <Icon name={t.icon} size={20} />
+            </span>
+            <div>
+              <strong>{t.value}</strong>
+              <span>{t.label}</span>
+            </div>
+          </div>
+        ))}
+      </div>
 
       <div className="dash-grid">
-        <div className="dash-main">
-          <section className="panel">
-            <div className="panel-head">
-              <h2>Mặt bằng dự án</h2>
-              <p className="muted">{hasLots ? 'Theo căn đã đặt vị trí' : 'Chưa có căn nào đặt vị trí'}</p>
-            </div>
+        <section className="panel">
+          <div className="panel-head">
+            <h2>Mặt bằng dự án</h2>
+            <span className="muted">Cột càng cao, giá càng cao</span>
+          </div>
+          <div className="plan-sheet">
             <SitePlan lots={hasLots ? lots : undefined} />
             <StatusLegend />
-          </section>
-
-          <section className="panel">
-            <div className="panel-head">
-              <h2>Phễu giao dịch</h2>
-              <p className="muted">Cơ hội đang mở theo giai đoạn</p>
+            <div className="sheet-frame">
+              <span>{hasLots ? `${lots.length} lô đã đặt vị trí` : 'Dữ liệu mẫu'}</span>
+              <span>Mặt bằng dự án</span>
             </div>
-            <ul className="funnel">
-              {OPEN_STAGES.map((stage) => {
-                const count = summary.opportunities[stage] || 0;
-                return (
-                  <li key={stage}>
-                    <span>{STAGE_LABELS[stage]}</span>
-                    <span className="funnel-track">
-                      <span className="funnel-fill" style={{ width: `${(count / maxStage) * 100}%` }} />
-                    </span>
-                    <span className="num funnel-count">{count}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        </div>
+          </div>
+        </section>
 
         <div className="dash-side">
           <section className="panel">
             <div className="panel-head">
-              <h2>Số liệu</h2>
-            </div>
-            <dl className="metrics">
-              <div>
-                <dt>Khách hàng</dt>
-                <dd className="num">{summary.customers}</dd>
-              </div>
-              <div>
-                <dt>Lịch xem hôm nay</dt>
-                <dd className="num">{summary.viewingsToday}</dd>
-              </div>
-              <div>
-                <dt>Lịch trong 7 ngày</dt>
-                <dd className="num">{summary.viewingsNext7Days}</dd>
-              </div>
-              <div>
-                <dt>Cơ hội đang mở</dt>
-                <dd className="num">{openDeals}</dd>
-              </div>
-              <div>
-                <dt>Căn đang bán</dt>
-                <dd className="num">{summary.properties.available}</dd>
-              </div>
-              {isManager && (
-                <div>
-                  <dt>Phản hồi chưa đọc</dt>
-                  <dd className="num">{summary.unreadFeedback}</dd>
-                </div>
-              )}
-            </dl>
-          </section>
-
-          <section className="panel">
-            <div className="panel-head">
               <h2>Lịch xem hôm nay</h2>
-              <Link className="muted" to="/viewings">Mở lịch tuần</Link>
+              <Link className="link-muted" to="/viewings">Mở lịch tuần</Link>
             </div>
             {summary.todayViewings.length === 0 ? (
               <EmptyState>Hôm nay không có buổi xem nào.</EmptyState>
@@ -137,6 +112,27 @@ export default function DashboardPage() {
                 ))}
               </ul>
             )}
+          </section>
+
+          <section className="panel">
+            <div className="panel-head">
+              <h2>Phễu giao dịch</h2>
+              <span className="muted">Cơ hội đang mở</span>
+            </div>
+            <ul className="funnel">
+              {OPEN_STAGES.map((stage) => {
+                const count = summary.opportunities[stage] || 0;
+                return (
+                  <li key={stage}>
+                    <span>{STAGE_LABELS[stage]}</span>
+                    <span className="funnel-track">
+                      <span className="funnel-fill" style={{ width: `${(count / maxStage) * 100}%` }} />
+                    </span>
+                    <span className="num funnel-count">{count}</span>
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         </div>
       </div>

@@ -1,32 +1,112 @@
+/* ===== Hai chế độ dùng chung một họ màu xám xanh và một màu nhấn ===== */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f3f5f9;
+  --bg-2: #e9edf4;
+  --panel: #ffffff;
+  --field: #ffffff;
+  --border: #dfe4ed;
+  --border-strong: #bcc6d6;
+
+  --text: #18212f;
+  --text-soft: #5d6878;
+
+  --accent: #3568d4;
+  --accent-hover: #2b5ac0;
+  --accent-soft: #e7eefb;
+  --accent-text: #2a5bc0;
+  --on-accent: #ffffff;
+
+  --danger: #c0412c;
+  --danger-soft: #fbe9e5;
+
+  /* Trạng thái: đúng màu lô trên mặt bằng */
+  --st-available: #2f7a55;
+  --st-available-bg: #e3f1ea;
+  --st-reserved: #9a6d12;
+  --st-reserved-bg: #f7eed8;
+  --st-deposit: #a4532d;
+  --st-deposit-bg: #f8e6dc;
+  --st-sold: #55606e;
+  --st-sold-bg: #e6e9ee;
+
+  /* Tờ mặt bằng và các lô */
+  --sheet: #f7f9fc;
+  --sheet-line: rgba(53, 104, 212, 0.08);
+  --ground: #dde4ee;
+  --ground-line: #b5c1d4;
+  --road: #8a9ab3;
+  --plan-shadow: rgba(24, 33, 47, 0.12);
+  --tag-bg: #ffffff;
+  --tag-text: #18212f;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0e1420;
+  --bg-2: #121a29;
+  --panel: #161f31;
+  --field: #1c2639;
+  --border: #243049;
+  --border-strong: #35435f;
+
+  --text: #e6ecf6;
+  --text-soft: #94a0b8;
+
+  --accent: #6b93f5;
+  --accent-hover: #5a84f0;
+  --accent-soft: rgba(107, 147, 245, 0.14);
+  --accent-text: #9db7ff;
+  --on-accent: #0b1220;
+
+  --danger: #f0735f;
+  --danger-soft: rgba(240, 115, 95, 0.14);
+
+  --st-available: #6fd0a2;
+  --st-available-bg: rgba(111, 208, 162, 0.14);
+  --st-reserved: #eec06a;
+  --st-reserved-bg: rgba(238, 192, 106, 0.14);
+  --st-deposit: #eba07f;
+  --st-deposit-bg: rgba(235, 160, 127, 0.14);
+  --st-sold: #b3bccb;
+  --st-sold-bg: rgba(179, 188, 203, 0.14);
+
+  --sheet: #1a2439;
+  --sheet-line: rgba(107, 147, 245, 0.1);
+  --ground: #26324d;
+  --ground-line: #3d4d6e;
+  --road: #5f7194;
+  --plan-shadow: rgba(0, 0, 0, 0.45);
+  --tag-bg: #0e1420;
+  --tag-text: #e6ecf6;
+}
+
+/* Tên cũ để các file CSS khác vẫn chạy, đều trỏ về bộ màu hiện tại */
 :root {
-  /* Nền */
-  --paper: #ecefe8;
-  --paper-deep: #dfe6dc;
-  --surface: #fbfcf9;
+  --paper: var(--bg);
+  --paper-deep: var(--bg-2);
+  --surface: var(--panel);
+  --ink: var(--text);
+  --ink-soft: var(--text-soft);
+  --line: var(--border);
+  --line-strong: var(--border-strong);
+  --spruce: var(--accent);
+  --spruce-deep: var(--accent-hover);
+  --spruce-soft: var(--accent-soft);
+  --cinnabar: var(--danger);
+  --cinnabar-soft: var(--danger-soft);
+  --ok: var(--st-available);
+  --bad: var(--danger);
+  --bad-soft: var(--danger-soft);
+  --shadow-soft: none;
 
-  /* Chữ và đường kẻ */
-  --ink: #1f2d28;
-  --ink-soft: #4a5a54;
-  --line: #d2dacf;
-  --line-strong: #b3c0b0;
-
-  /* Màu thương hiệu */
-  --spruce: #2e5e4b;
-  --spruce-deep: #224a3b;
-  --spruce-soft: #dbe9df;
-
-  /* Báo lỗi */
-  --danger: #8e2f21;
-  --danger-soft: #f6e3de;
-
-  /* Chữ */
   --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-  /* Bo góc, bóng, chuyển động */
-  --radius-sm: 6px;
-  --radius: 10px;
-  --shadow-soft: 0 1px 2px rgba(31, 45, 40, 0.06);
+  --font-mono: 'Noto Sans Mono', ui-monospace, Consolas, monospace;
+  --radius-sm: 8px;
+  --radius: 12px;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-
-  --sidebar-width: 232px;
+  --sidebar-width: 240px;
 }
