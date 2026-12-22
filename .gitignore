@@ -8,3 +8,5 @@ backend/uploads/properties/*
 !backend/uploads/properties/.gitkeep
 *.apk
 *.aab
+bao-cao-ra-soat.txt
+cau-truc-file.txt
