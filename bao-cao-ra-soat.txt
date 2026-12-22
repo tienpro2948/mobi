@@ -1,0 +1,403 @@
+﻿
+===== 1. TỔNG QUAN THEO THƯ MỤC =====
+Nền       Thư mục         File    Dòng   Rỗng   Ngắn  Có code
+Backend   config             2      36      0      0        2
+Backend   controllers       15    1097      5      0       10
+Backend   jobs               1       0      1      0        0
+Backend   middlewares        6     117      2      0        4
+Backend   models             9     203      3      0        6
+Backend   routes            16     172      5      0       11
+Backend   seed               3     186      1      0        2
+Backend   services          10     367      4      0        6
+Backend   utils             11     179      3      1        7
+Backend   validators         8     349      5      0        3
+Backend   app.js             1      62      0      0        1
+Web       api               17     122     10      0        7
+Web       components        51    2304     28      1       22
+Web       context            2      64      1      0        1
+Web       hooks              2       0      2      0        0
+Web       layouts            1      17      0      0        1
+Web       pages             18    2333      3      0       15
+Web       routes             2      30      0      0        2
+Web       utils              7     277      2      0        5
+Web       App.jsx            1      64      0      0        1
+Web       main.jsx           1      17      0      0        1
+Android   api                8      77      1      0        7
+Android   components        18     348      7      0       11
+Android   context            1      57      0      0        1
+Android   hooks              2      45      1      0        1
+Android   navigation         5     121      1      0        4
+Android   screens           14    1388      3      0       11
+Android   services           1      67      0      0        1
+Android   theme              2      38      0      0        2
+Android   utils              3     118      0      0        3
+Backend   (gốc)              1      22      0      0        1
+Android   (gốc)              1      34      0      0        1
+TỔNG: 240 file, 10311 dòng, 150 file có code, 88 file rỗng
+
+===== 2. TÍNH NĂNG ĐÃ LÀM =====
+[ĐỦ] BACKEND | Đăng nhập và phân quyền (6/6 file)
+[ĐỦ] BACKEND | Bất động sản (6/6 file)
+[ĐỦ] BACKEND | Khách hàng và gợi ý căn (4/4 file)
+[ĐỦ] BACKEND | Lịch xem nhà và chống trùng giờ (4/4 file)
+[ĐỦ] BACKEND | Cơ hội giao dịch (4/4 file)
+[ĐỦ] BACKEND | Nhật ký phản hồi (3/3 file)
+[ĐỦ] BACKEND | Dashboard (3/3 file)
+[ĐỦ] BACKEND | Báo cáo (3/3 file)
+[ĐỦ] BACKEND | Quản lý người dùng (3/3 file)
+[ĐỦ] BACKEND | Kiểm tra quyền dùng chung (4/4 file)
+[ĐỦ] BACKEND | Tải APK (2/2 file)
+[ĐỦ] BACKEND | Nền tảng (app, cấu hình, lỗi) (6/6 file)
+[ĐỦ] WEB | Đăng nhập và đăng ký (6/6 file)
+[ĐỦ] WEB | Tổng quan (1/1 file)
+[ĐỦ] WEB | Bất động sản (5/5 file)
+[ĐỦ] WEB | Khách hàng (7/7 file)
+[ĐỦ] WEB | Lịch xem nhà (3/3 file)
+[ĐỦ] WEB | Pipeline (3/3 file)
+[ĐỦ] WEB | Nhật ký phản hồi (2/2 file)
+[ĐỦ] WEB | Báo cáo (4/4 file)
+[ĐỦ] WEB | Người dùng (3/3 file)
+[ĐỦ] WEB | Tải app Android (2/2 file)
+[ĐỦ] WEB | Khung ứng dụng và định tuyến (7/7 file)
+[ĐỦ] ANDROID | Đăng nhập (SecureStore) (4/4 file)
+[ĐỦ] ANDROID | Tổng quan (2/2 file)
+[ĐỦ] ANDROID | Khách hàng (CRUD) (6/6 file)
+[ĐỦ] ANDROID | Lịch xem nhà (6/6 file)
+[ĐỦ] ANDROID | Nhắc lịch (thông báo cục bộ) (1/1 file)
+[ĐỦ] ANDROID | Phản hồi (4/4 file)
+[ĐỦ] ANDROID | Điều hướng và cá nhân (4/4 file)
+[ĐỦ] ANDROID | Thành phần dùng chung (11/11 file)
+
+===== 3. FILE CÓ THỂ XÓA (rỗng hoặc ngắn, không thấy được dùng) =====
+- backend\src\controllers\activity.controller.js
+- backend\src\controllers\import.controller.js
+- backend\src\controllers\match.controller.js
+- backend\src\controllers\notification.controller.js
+- backend\src\controllers\search.controller.js
+- backend\src\jobs\reminder.job.js
+- backend\src\middlewares\scope.middleware.js
+- backend\src\middlewares\validate.middleware.js
+- backend\src\models\ActivityLog.js
+- backend\src\models\Notification.js
+- backend\src\routes\activity.routes.js
+- backend\src\routes\import.routes.js
+- backend\src\routes\match.routes.js
+- backend\src\routes\notification.routes.js
+- backend\src\routes\search.routes.js
+- backend\src\seed\sampleData.js
+- backend\src\services\activityLog.service.js
+- backend\src\services\csv.service.js
+- backend\src\services\notification.service.js
+- backend\src\services\reminder.service.js
+- backend\src\utils\dateRange.js
+- backend\src\utils\logger.js
+- backend\src\utils\scoring.js
+- backend\src\validators\auth.validator.js
+- backend\src\validators\customer.validator.js
+- backend\src\validators\feedback.validator.js
+- backend\src\validators\opportunity.validator.js
+- backend\src\validators\viewing.validator.js
+- web\src\api\activity.api.js
+- web\src\api\import.api.js
+- web\src\api\match.api.js
+- web\src\api\notification.api.js
+- web\src\api\opportunity.api.js
+- web\src\api\search.api.js
+- web\src\components\common\ConfirmDialog.jsx
+- web\src\components\common\DataTable.jsx
+- web\src\components\common\FilterBar.jsx
+- web\src\components\common\StatusBadge.jsx
+- web\src\components\customer\CustomerFilter.jsx
+- web\src\components\dashboard\StatCard.jsx
+- web\src\components\import\CsvImporter.jsx
+- web\src\components\layout\GlobalSearch.jsx
+- web\src\components\layout\NotificationBell.jsx
+- web\src\components\pipeline\KanbanBoard.jsx
+- web\src\components\pipeline\KanbanColumn.jsx
+- web\src\components\pipeline\OpportunityCard.jsx
+- web\src\components\property\ImageGallery.jsx
+- web\src\components\property\PropertyCard.jsx
+- web\src\components\property\PropertyFilter.jsx
+- web\src\components\report\LostReasonChart.jsx
+- web\src\components\report\StageFunnelChart.jsx
+- web\src\components\report\StatusChart.jsx
+- web\src\components\report\ViewingByAgentChart.jsx
+- web\src\components\viewing\ConflictAlert.jsx
+- web\src\components\viewing\WeekCalendar.jsx
+- web\src\context\NotificationContext.jsx
+- web\src\hooks\useDebounce.js
+- web\src\hooks\usePolling.js
+- web\src\pages\activity\ActivityLogPage.jsx
+- web\src\pages\customers\CustomerMatchPage.jsx
+- web\src\pages\import\ImportPage.jsx
+- web\src\utils\exportCsv.js
+- mobile\src\api\opportunity.api.js
+- mobile\src\components\common\DateTimeField.js
+- mobile\src\components\common\SelectField.js
+- mobile\src\components\customer\NeedFields.js
+- mobile\src\components\feedback\InterestPicker.js
+- mobile\src\components\opportunity\StageSelector.js
+- mobile\src\components\property\PropertyItem.js
+- mobile\src\components\viewing\ConflictNotice.js
+- mobile\src\hooks\useRefreshOnFocus.js
+- mobile\src\navigation\AuthStack.js
+- mobile\src\screens\OpportunityListScreen.js
+- mobile\src\screens\PropertyDetailScreen.js
+- mobile\src\screens\PropertyListScreen.js
+
+===== 4. CẢNH BÁO: FILE RỖNG NHƯNG ĐANG ĐƯỢC IMPORT (app sẽ lỗi) =====
+- backend\src\models\Interaction.js
+- web\src\api\customer.api.js
+- web\src\api\dashboard.api.js
+- web\src\api\feedback.api.js
+- web\src\api\viewing.api.js
+- web\src\components\common\Button.jsx
+- web\src\components\common\Loader.jsx
+- web\src\components\customer\CustomerForm.jsx
+- web\src\components\customer\InteractionTimeline.jsx
+- web\src\components\dashboard\TodayList.jsx
+- web\src\components\feedback\FeedbackItem.jsx
+- web\src\components\property\StatusHistory.jsx
+- web\src\utils\date.js
+
+===== 5. CHI TIẾT TỪNG FILE (tên, số dòng, trạng thái, hàm/route/trang) =====
+backend\server.js | 22 dòng | CÓ CODE | 
+backend\src\app.js | 62 dòng | CÓ CODE | 
+backend\src\config\db.js | 19 dòng | CÓ CODE | connectDB
+backend\src\config\env.js | 17 dòng | CÓ CODE | 
+backend\src\controllers\activity.controller.js | 0 dòng | RỖNG | 
+backend\src\controllers\app.controller.js | 31 dòng | CÓ CODE | getAndroidInfo
+backend\src\controllers\auth.controller.js | 74 dòng | CÓ CODE | publicUser; signToken; login; register; me
+backend\src\controllers\customer.controller.js | 192 dòng | CÓ CODE | present; summaryOf; buildFilter; ensurePhoneFree; listCustomers; createCustomer; getCustomer; updateCustomer; deleteCustomer; matchesForCustomer
+backend\src\controllers\dashboard.controller.js | 9 dòng | CÓ CODE | getDashboard
+backend\src\controllers\feedback.controller.js | 96 dòng | CÓ CODE | present; buildFilter; listFeedback; createFeedback; getFeedback; markRead
+backend\src\controllers\import.controller.js | 0 dòng | RỖNG | 
+backend\src\controllers\match.controller.js | 0 dòng | RỖNG | 
+backend\src\controllers\notification.controller.js | 0 dòng | RỖNG | 
+backend\src\controllers\opportunity.controller.js | 126 dòng | CÓ CODE | present; buildFilter; listOpportunities; createOpportunity; getOpportunity; updateStage; deleteOpportunity
+backend\src\controllers\property.controller.js | 242 dòng | CÓ CODE | present; buildFilter; ensureCodeFree; ensureLotFree; removeFile; listProperties; planProperties; getProperty; createProperty; updateProperty
+backend\src\controllers\report.controller.js | 31 dòng | CÓ CODE | parseRange; getSummary
+backend\src\controllers\search.controller.js | 0 dòng | RỖNG | 
+backend\src\controllers\user.controller.js | 113 dòng | CÓ CODE | publicUser; requireId; listUsers; listAgents; createAgent; updateUser; resetPassword; updateMe
+backend\src\controllers\viewing.controller.js | 183 dòng | CÓ CODE | present; buildFilter; listViewings; createViewing; getViewing; updateViewing; changeViewingStatus
+backend\src\jobs\reminder.job.js | 0 dòng | RỖNG | 
+backend\src\middlewares\auth.middleware.js | 28 dòng | CÓ CODE | requireAuth
+backend\src\middlewares\error.middleware.js | 44 dòng | CÓ CODE | notFound; errorHandler
+backend\src\middlewares\role.middleware.js | 13 dòng | CÓ CODE | requireRole
+backend\src\middlewares\scope.middleware.js | 0 dòng | RỖNG | 
+backend\src\middlewares\upload.middleware.js | 32 dòng | CÓ CODE | 
+backend\src\middlewares\validate.middleware.js | 0 dòng | RỖNG | 
+backend\src\models\ActivityLog.js | 0 dòng | RỖNG | 
+backend\src\models\Customer.js | 36 dòng | CÓ CODE | model Customer
+backend\src\models\Feedback.js | 23 dòng | CÓ CODE | model Feedback
+backend\src\models\Interaction.js | 0 dòng | RỖNG | 
+backend\src\models\Notification.js | 0 dòng | RỖNG | 
+backend\src\models\Opportunity.js | 34 dòng | CÓ CODE | model Opportunity
+backend\src\models\Property.js | 58 dòng | CÓ CODE | model Property
+backend\src\models\User.js | 21 dòng | CÓ CODE | model User
+backend\src\models\Viewing.js | 31 dòng | CÓ CODE | model Viewing
+backend\src\routes\activity.routes.js | 0 dòng | RỖNG | 
+backend\src\routes\app.routes.js | 9 dòng | CÓ CODE | GET /android
+backend\src\routes\auth.routes.js | 21 dòng | CÓ CODE | POST /login; POST /register; GET /me
+backend\src\routes\customer.routes.js | 16 dòng | CÓ CODE | GET /; POST /; GET /:id; PATCH /:id; DELETE /:id; GET /:id/matches; POST /:id/interactions
+backend\src\routes\dashboard.routes.js | 10 dòng | CÓ CODE | GET /
+backend\src\routes\feedback.routes.js | 14 dòng | CÓ CODE | GET /; POST /; GET /:id; PATCH /:id/read
+backend\src\routes\import.routes.js | 0 dòng | RỖNG | 
+backend\src\routes\index.js | 26 dòng | CÓ CODE | 
+backend\src\routes\match.routes.js | 0 dòng | RỖNG | 
+backend\src\routes\notification.routes.js | 0 dòng | RỖNG | 
+backend\src\routes\opportunity.routes.js | 14 dòng | CÓ CODE | GET /; POST /; GET /:id; PATCH /:id/stage; DELETE /:id
+backend\src\routes\property.routes.js | 21 dòng | CÓ CODE | GET /; GET /plan; GET /:id; POST /; PATCH /:id; DELETE /:id; PATCH /:id/status; POST /:id/images; DELETE /:id/images/:imageId
+backend\src\routes\report.routes.js | 11 dòng | CÓ CODE | GET /summary
+backend\src\routes\search.routes.js | 0 dòng | RỖNG | 
+backend\src\routes\user.routes.js | 16 dòng | CÓ CODE | GET /; POST /; GET /agents; PATCH /me; PATCH /:id; POST /:id/reset-password
+backend\src\routes\viewing.routes.js | 14 dòng | CÓ CODE | GET /; POST /; GET /:id; PATCH /:id; PATCH /:id/status
+backend\src\seed\sampleData.js | 0 dòng | RỖNG | 
+backend\src\seed\seed.js | 62 dòng | CÓ CODE | seed
+backend\src\seed\seedCrm.js | 124 dòng | CÓ CODE | at; run
+backend\src\services\access.service.js | 46 dòng | CÓ CODE | scopeFor; assertCanAccess; loadForUser; resolveActiveAgent; ownerFor
+backend\src\services\activityLog.service.js | 0 dòng | RỖNG | 
+backend\src\services\csv.service.js | 0 dòng | RỖNG | 
+backend\src\services\dashboard.service.js | 58 dòng | CÓ CODE | countsByKey; summarize
+backend\src\services\matching.service.js | 58 dòng | CÓ CODE | buildCriteria; matchProperties
+backend\src\services\notification.service.js | 0 dòng | RỖNG | 
+backend\src\services\pipeline.service.js | 70 dòng | CÓ CODE | setPropertyStatus; changeStage
+backend\src\services\reminder.service.js | 0 dòng | RỖNG | 
+backend\src\services\report.service.js | 104 dòng | CÓ CODE | countBy; buildReport
+backend\src\services\scheduling.service.js | 31 dòng | CÓ CODE | assertNoConflict
+backend\src\utils\ApiError.js | 10 dòng | CÓ CODE | 
+backend\src\utils\asyncHandler.js | 4 dòng | NGẮN | 
+backend\src\utils\crmConstants.js | 48 dòng | CÓ CODE | 
+backend\src\utils\dateRange.js | 0 dòng | RỖNG | 
+backend\src\utils\identifier.js | 38 dòng | CÓ CODE | normalizePhone; parseIdentifier; checkPassword
+backend\src\utils\logger.js | 0 dòng | RỖNG | 
+backend\src\utils\pagination.js | 7 dòng | CÓ CODE | parsePagination
+backend\src\utils\planLayout.js | 44 dòng | CÓ CODE | lotLabel; isValidLot; heightFromPrice; toPlanLot
+backend\src\utils\propertyConstants.js | 5 dòng | CÓ CODE | 
+backend\src\utils\refs.js | 23 dòng | CÓ CODE | isObjectId; idOf; brief
+backend\src\utils\scoring.js | 0 dòng | RỖNG | 
+backend\src\validators\auth.validator.js | 0 dòng | RỖNG | 
+backend\src\validators\crm.validator.js | 213 dòng | CÓ CODE | raise; parseDate; parseDuration; optionalMoney; validateCustomer; validateInteraction; validateViewingCreate; validateViewingUpdate; validateViewingStatus; validateOpportunityCreate
+backend\src\validators\customer.validator.js | 0 dòng | RỖNG | 
+backend\src\validators\feedback.validator.js | 0 dòng | RỖNG | 
+backend\src\validators\opportunity.validator.js | 0 dòng | RỖNG | 
+backend\src\validators\property.validator.js | 100 dòng | CÓ CODE | validateProperty
+backend\src\validators\user.validator.js | 36 dòng | CÓ CODE | validateNewAgent; validatePassword
+backend\src\validators\viewing.validator.js | 0 dòng | RỖNG | 
+mobile\App.js | 34 dòng | CÓ CODE | App
+mobile\src\api\auth.api.js | 6 dòng | CÓ CODE | 
+mobile\src\api\client.js | 36 dòng | CÓ CODE | setUnauthorizedHandler; getErrorMessage
+mobile\src\api\customer.api.js | 11 dòng | CÓ CODE | 
+mobile\src\api\dashboard.api.js | 5 dòng | CÓ CODE | 
+mobile\src\api\feedback.api.js | 6 dòng | CÓ CODE | 
+mobile\src\api\opportunity.api.js | 0 dòng | RỖNG | 
+mobile\src\api\property.api.js | 5 dòng | CÓ CODE | 
+mobile\src\api\viewing.api.js | 8 dòng | CÓ CODE | 
+mobile\src\components\common\Button.js | 53 dòng | CÓ CODE | Button
+mobile\src\components\common\Card.js | 18 dòng | CÓ CODE | Card
+mobile\src\components\common\ChipGroup.js | 41 dòng | CÓ CODE | ChipGroup
+mobile\src\components\common\DateTimeField.js | 0 dòng | RỖNG | 
+mobile\src\components\common\EmptyState.js | 16 dòng | CÓ CODE | EmptyState
+mobile\src\components\common\ErrorView.js | 20 dòng | CÓ CODE | ErrorView
+mobile\src\components\common\Input.js | 36 dòng | CÓ CODE | Input
+mobile\src\components\common\Loader.js | 14 dòng | CÓ CODE | Loader
+mobile\src\components\common\SelectField.js | 0 dòng | RỖNG | 
+mobile\src\components\common\StatusChip.js | 23 dòng | CÓ CODE | StatusChip
+mobile\src\components\customer\CustomerItem.js | 45 dòng | CÓ CODE | CustomerItem
+mobile\src\components\customer\NeedFields.js | 0 dòng | RỖNG | 
+mobile\src\components\feedback\FeedbackItem.js | 43 dòng | CÓ CODE | FeedbackItem
+mobile\src\components\feedback\InterestPicker.js | 0 dòng | RỖNG | 
+mobile\src\components\opportunity\StageSelector.js | 0 dòng | RỖNG | 
+mobile\src\components\property\PropertyItem.js | 0 dòng | RỖNG | 
+mobile\src\components\viewing\ConflictNotice.js | 0 dòng | RỖNG | 
+mobile\src\components\viewing\ViewingItem.js | 39 dòng | CÓ CODE | ViewingItem
+mobile\src\context\AuthContext.js | 57 dòng | CÓ CODE | AuthProvider; useAuth
+mobile\src\hooks\useApi.js | 45 dòng | CÓ CODE | useApi
+mobile\src\hooks\useRefreshOnFocus.js | 0 dòng | RỖNG | 
+mobile\src\navigation\AuthStack.js | 0 dòng | RỖNG | 
+mobile\src\navigation\CustomerStack.js | 29 dòng | CÓ CODE | CustomerStack
+mobile\src\navigation\MainTabs.js | 41 dòng | CÓ CODE | MainTabs
+mobile\src\navigation\RootNavigator.js | 24 dòng | CÓ CODE | RootNavigator
+mobile\src\navigation\ViewingStack.js | 27 dòng | CÓ CODE | ViewingStack
+mobile\src\screens\CustomerDetailScreen.js | 225 dòng | CÓ CODE | Row; CustomerDetailScreen
+mobile\src\screens\CustomerFormScreen.js | 241 dòng | CÓ CODE | fromCustomer; validate; toPayload; CustomerFormScreen
+mobile\src\screens\CustomerListScreen.js | 101 dòng | CÓ CODE | CustomerListScreen
+mobile\src\screens\FeedbackFormScreen.js | 100 dòng | CÓ CODE | FeedbackFormScreen
+mobile\src\screens\FeedbackListScreen.js | 38 dòng | CÓ CODE | FeedbackListScreen
+mobile\src\screens\HomeScreen.js | 75 dòng | CÓ CODE | Metric; HomeScreen
+mobile\src\screens\LoginScreen.js | 83 dòng | CÓ CODE | LoginScreen
+mobile\src\screens\OpportunityListScreen.js | 0 dòng | RỖNG | 
+mobile\src\screens\ProfileScreen.js | 53 dòng | CÓ CODE | ProfileScreen
+mobile\src\screens\PropertyDetailScreen.js | 0 dòng | RỖNG | 
+mobile\src\screens\PropertyListScreen.js | 0 dòng | RỖNG | 
+mobile\src\screens\ViewingDetailScreen.js | 170 dòng | CÓ CODE | ViewingDetailScreen
+mobile\src\screens\ViewingFormScreen.js | 203 dòng | CÓ CODE | PickRow; ViewingFormScreen
+mobile\src\screens\ViewingListScreen.js | 99 dòng | CÓ CODE | queryFor; emptyText; ViewingListScreen
+mobile\src\services\reminders.js | 67 dòng | CÓ CODE | readMap; writeMap; ensurePermission; syncViewingReminder
+mobile\src\theme\colors.js | 29 dòng | CÓ CODE | 
+mobile\src\theme\spacing.js | 9 dòng | CÓ CODE | 
+mobile\src\utils\constants.js | 38 dòng | CÓ CODE | 
+mobile\src\utils\format.js | 73 dòng | CÓ CODE | groupThousands; formatPrice; formatBudget; formatDate; formatTime; formatDateTime; dateInputOf; parseDateTime; toBillions; billionsToVnd
+mobile\src\utils\storage.js | 7 dòng | CÓ CODE | 
+web\src\api\activity.api.js | 0 dòng | RỖNG | 
+web\src\api\app.api.js | 5 dòng | CÓ CODE | 
+web\src\api\auth.api.js | 7 dòng | CÓ CODE | 
+web\src\api\client.js | 44 dòng | CÓ CODE | assetUrl; getErrorMessage
+web\src\api\crm.api.js | 35 dòng | CÓ CODE | 
+web\src\api\customer.api.js | 0 dòng | RỖNG | 
+web\src\api\dashboard.api.js | 0 dòng | RỖNG | 
+web\src\api\feedback.api.js | 0 dòng | RỖNG | 
+web\src\api\import.api.js | 0 dòng | RỖNG | 
+web\src\api\match.api.js | 0 dòng | RỖNG | 
+web\src\api\notification.api.js | 0 dòng | RỖNG | 
+web\src\api\opportunity.api.js | 0 dòng | RỖNG | 
+web\src\api\property.api.js | 17 dòng | CÓ CODE | 
+web\src\api\report.api.js | 5 dòng | CÓ CODE | 
+web\src\api\search.api.js | 0 dòng | RỖNG | 
+web\src\api\user.api.js | 9 dòng | CÓ CODE | 
+web\src\api\viewing.api.js | 0 dòng | RỖNG | 
+web\src\App.jsx | 64 dòng | CÓ CODE | App; trang /login; trang /register; trang /tai-app; trang /; trang /properties; trang /properties/:id; trang /properties/new; trang /properties/:id/edit; trang /customers
+web\src\components\auth\AuthField.jsx | 35 dòng | CÓ CODE | AuthField
+web\src\components\auth\LoginForm.jsx | 105 dòng | CÓ CODE | LoginForm
+web\src\components\auth\RegisterForm.jsx | 163 dòng | CÓ CODE | fieldState; RegisterForm
+web\src\components\common\BarList.jsx | 18 dòng | CÓ CODE | BarList
+web\src\components\common\Button.jsx | 0 dòng | RỖNG | 
+web\src\components\common\ConfirmDialog.jsx | 0 dòng | RỖNG | 
+web\src\components\common\DataTable.jsx | 0 dòng | RỖNG | 
+web\src\components\common\EmptyState.jsx | 3 dòng | NGẮN | EmptyState
+web\src\components\common\FilterBar.jsx | 0 dòng | RỖNG | 
+web\src\components\common\Loader.jsx | 0 dòng | RỖNG | 
+web\src\components\common\Modal.jsx | 31 dòng | CÓ CODE | Modal
+web\src\components\common\Pagination.jsx | 13 dòng | CÓ CODE | Pagination
+web\src\components\common\StatusBadge.jsx | 0 dòng | RỖNG | 
+web\src\components\common\StatusIcon.jsx | 20 dòng | CÓ CODE | StatusIcon
+web\src\components\common\StatusStamp.jsx | 14 dòng | CÓ CODE | StatusStamp
+web\src\components\crm\CustomerForm.jsx | 187 dòng | CÓ CODE | fromCustomer; validate; Field; CustomerForm
+web\src\components\crm\CustomerMatches.jsx | 63 dòng | CÓ CODE | CustomerMatches
+web\src\components\crm\InteractionTimeline.jsx | 75 dòng | CÓ CODE | InteractionTimeline
+web\src\components\customer\CustomerFilter.jsx | 0 dòng | RỖNG | 
+web\src\components\customer\CustomerForm.jsx | 0 dòng | RỖNG | 
+web\src\components\customer\InteractionTimeline.jsx | 0 dòng | RỖNG | 
+web\src\components\dashboard\StatCard.jsx | 0 dòng | RỖNG | 
+web\src\components\dashboard\TodayList.jsx | 0 dòng | RỖNG | 
+web\src\components\feedback\FeedbackForm.jsx | 102 dòng | CÓ CODE | FeedbackForm
+web\src\components\feedback\FeedbackItem.jsx | 0 dòng | RỖNG | 
+web\src\components\import\CsvImporter.jsx | 0 dòng | RỖNG | 
+web\src\components\layout\GlobalSearch.jsx | 0 dòng | RỖNG | 
+web\src\components\layout\NotificationBell.jsx | 0 dòng | RỖNG | 
+web\src\components\layout\Sidebar.jsx | 21 dòng | CÓ CODE | Sidebar
+web\src\components\layout\Topbar.jsx | 27 dòng | CÓ CODE | Topbar
+web\src\components\pipeline\KanbanBoard.jsx | 0 dòng | RỖNG | 
+web\src\components\pipeline\KanbanColumn.jsx | 0 dòng | RỖNG | 
+web\src\components\pipeline\LostReasonModal.jsx | 30 dòng | CÓ CODE | LostReasonModal
+web\src\components\pipeline\OpportunityCard.jsx | 0 dòng | RỖNG | 
+web\src\components\pipeline\OpportunityForm.jsx | 107 dòng | CÓ CODE | OpportunityForm
+web\src\components\plan\SitePlan.jsx | 570 dòng | CÓ CODE | prefersReducedMotion; growAt; makeView; toPoints; parcel; facePoint; faceQuad; topQuad; facadeItems; Block
+web\src\components\plan\StatusLegend.jsx | 19 dòng | CÓ CODE | StatusLegend
+web\src\components\property\ImageGallery.jsx | 0 dòng | RỖNG | 
+web\src\components\property\PropertyCard.jsx | 0 dòng | RỖNG | 
+web\src\components\property\PropertyFilter.jsx | 0 dòng | RỖNG | 
+web\src\components\property\PropertyForm.jsx | 223 dòng | CÓ CODE | fromProperty; validate; toPayload; Field; PropertyForm
+web\src\components\property\StatusHistory.jsx | 0 dòng | RỖNG | 
+web\src\components\report\LostReasonChart.jsx | 0 dòng | RỖNG | 
+web\src\components\report\StageFunnelChart.jsx | 0 dòng | RỖNG | 
+web\src\components\report\StatusChart.jsx | 0 dòng | RỖNG | 
+web\src\components\report\ViewingByAgentChart.jsx | 0 dòng | RỖNG | 
+web\src\components\users\UserModals.jsx | 163 dòng | CÓ CODE | Field; PasswordRules; fieldDetails; CreateAgentModal; ResetPasswordModal
+web\src\components\viewing\ConflictAlert.jsx | 0 dòng | RỖNG | 
+web\src\components\viewing\ViewingDetailModal.jsx | 182 dòng | CÓ CODE | ViewingDetailModal
+web\src\components\viewing\ViewingForm.jsx | 133 dòng | CÓ CODE | ViewingForm
+web\src\components\viewing\WeekCalendar.jsx | 0 dòng | RỖNG | 
+web\src\context\AuthContext.jsx | 64 dòng | CÓ CODE | AuthProvider; useAuth
+web\src\context\NotificationContext.jsx | 0 dòng | RỖNG | 
+web\src\hooks\useDebounce.js | 0 dòng | RỖNG | 
+web\src\hooks\usePolling.js | 0 dòng | RỖNG | 
+web\src\layouts\MainLayout.jsx | 17 dòng | CÓ CODE | MainLayout
+web\src\main.jsx | 17 dòng | CÓ CODE | 
+web\src\pages\activity\ActivityLogPage.jsx | 0 dòng | RỖNG | 
+web\src\pages\AuthPage.jsx | 92 dòng | CÓ CODE | prefersReducedMotion; AuthPage
+web\src\pages\customers\CustomerDetailPage.jsx | 225 dòng | CÓ CODE | CustomerDetailPage
+web\src\pages\customers\CustomerFormPage.jsx | 93 dòng | CÓ CODE | CustomerFormPage
+web\src\pages\customers\CustomerListPage.jsx | 144 dòng | CÓ CODE | CustomerListPage
+web\src\pages\customers\CustomerMatchPage.jsx | 0 dòng | RỖNG | 
+web\src\pages\DashboardPage.jsx | 145 dòng | CÓ CODE | DashboardPage
+web\src\pages\DownloadPage.jsx | 129 dòng | CÓ CODE | useAndroidInfo; DownloadContent; DownloadPage; PublicDownloadPage
+web\src\pages\feedback\FeedbackLogPage.jsx | 172 dòng | CÓ CODE | FeedbackLogPage
+web\src\pages\import\ImportPage.jsx | 0 dòng | RỖNG | 
+web\src\pages\NotFoundPage.jsx | 10 dòng | CÓ CODE | NotFoundPage
+web\src\pages\pipeline\PipelinePage.jsx | 206 dòng | CÓ CODE | PipelinePage
+web\src\pages\properties\PropertyDetailPage.jsx | 247 dòng | CÓ CODE | PropertyDetailPage
+web\src\pages\properties\PropertyFormPage.jsx | 98 dòng | CÓ CODE | PropertyFormPage
+web\src\pages\properties\PropertyListPage.jsx | 169 dòng | CÓ CODE | PropertyListPage
+web\src\pages\reports\ReportPage.jsx | 228 dòng | CÓ CODE | ymd; Metric; ReportPage
+web\src\pages\users\UserListPage.jsx | 181 dòng | CÓ CODE | UserListPage
+web\src\pages\viewings\ViewingCalendarPage.jsx | 194 dòng | CÓ CODE | ViewingCalendarPage
+web\src\routes\ProtectedRoute.jsx | 17 dòng | CÓ CODE | ProtectedRoute
+web\src\routes\RoleRoute.jsx | 13 dòng | CÓ CODE | RoleRoute
+web\src\utils\constants.js | 92 dòng | CÓ CODE | 
+web\src\utils\csv.js | 18 dòng | CÓ CODE | downloadCsv
+web\src\utils\date.js | 0 dòng | RỖNG | 
+web\src\utils\exportCsv.js | 0 dòng | RỖNG | 
+web\src\utils\format.js | 78 dòng | CÓ CODE | formatPrice; formatBudget; formatArea; formatDate; formatTime; formatDateTime; toBillions; billionsToVnd; toLocalInput; fromLocalInput
+web\src\utils\planPalette.js | 23 dòng | CÓ CODE | 
+web\src\utils\validators.js | 66 dòng | CÓ CODE | isEmail; normalizePhone; parseIdentifier; checkPassword
