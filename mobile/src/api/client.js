@@ -3,7 +3,7 @@ import { clearToken, readToken } from '../utils/storage';
 
 export const API_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:5000/api';
 
-const api = axios.create({ baseURL: API_URL, timeout: 15000 });
+const api = axios.create({ baseURL: API_URL, timeout: 45000 });
 
 let onUnauthorized = null;
 export function setUnauthorizedHandler(handler) {

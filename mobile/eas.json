@@ -3,7 +3,7 @@
                   "preview":  {
                                   "distribution":  "internal",
                                   "env":  {
-                                              "EXPO_PUBLIC_API_URL":  "https://ten-backend-cua-ban.onrender.com/api"
+                                              "EXPO_PUBLIC_API_URL":  "https://finalexam-08hm.onrender.com/api"
                                           },
                                   "android":  {
                                                   "buildType":  "apk"
