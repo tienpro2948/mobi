@@ -20,7 +20,7 @@ function countBy(rows, keys) {
 async function buildReport(from, to) {
   const inRange = { $gte: from, $lt: to };
 
-  const [viewingRows, viewingAgentRows, stageRows, closedCount, lostRows, feedbackRows, propertyRows, agents] =
+  const [viewingRows, viewingAgentRows, dailyRows, stageRows, closedCount, lostRows, feedbackRows, propertyRows, agents] =
     await Promise.all([
       Viewing.aggregate([
         { $match: { deleted: false, scheduledAt: inRange } },
@@ -30,23 +30,25 @@ async function buildReport(from, to) {
         { $match: { deleted: false, scheduledAt: inRange } },
         { $group: { _id: { agent: '$agent', status: '$status' }, count: { $sum: 1 } } },
       ]),
-      Opportunity.aggregate([
-        { $match: { deleted: false } },
-        { $group: { _id: '$stage', count: { $sum: 1 } } },
+      Viewing.aggregate([
+        { $match: { deleted: false, scheduledAt: inRange } },
+        {
+          $group: {
+            _id: { $dateToString: { format: '%Y-%m-%d', date: '$scheduledAt', timezone: 'Asia/Ho_Chi_Minh' } },
+            total: { $sum: 1 },
+            done: { $sum: { $cond: [{ $eq: ['$status', 'done'] }, 1, 0] } },
+          },
+        },
+        { $sort: { _id: 1 } },
       ]),
+      Opportunity.aggregate([{ $match: { deleted: false } }, { $group: { _id: '$stage', count: { $sum: 1 } } }]),
       Opportunity.countDocuments({ deleted: false, stage: 'closed', closedAt: inRange }),
       Opportunity.aggregate([
         { $match: { deleted: false, stage: 'lost', closedAt: inRange } },
         { $group: { _id: '$lostReason', count: { $sum: 1 } } },
       ]),
-      Feedback.aggregate([
-        { $match: { createdAt: inRange } },
-        { $group: { _id: '$interest', count: { $sum: 1 } } },
-      ]),
-      Property.aggregate([
-        { $match: { deleted: false } },
-        { $group: { _id: '$status', count: { $sum: 1 } } },
-      ]),
+      Feedback.aggregate([{ $match: { createdAt: inRange } }, { $group: { _id: '$interest', count: { $sum: 1 } } }]),
+      Property.aggregate([{ $match: { deleted: false } }, { $group: { _id: '$status', count: { $sum: 1 } } }]),
       User.find({ role: 'agent' }).select('name').lean(),
     ]);
 
@@ -54,10 +56,7 @@ async function buildReport(from, to) {
   const viewingTotal = sum(viewingRows);
 
   const byAgentMap = new Map(
-    agents.map((a) => [
-      String(a._id),
-      { id: String(a._id), name: a.name, total: 0, done: 0, noShow: 0, cancelled: 0 },
-    ])
+    agents.map((a) => [String(a._id), { id: String(a._id), name: a.name, total: 0, done: 0, noShow: 0, cancelled: 0 }])
   );
   for (const row of viewingAgentRows) {
     const key = String(row._id.agent);
@@ -84,6 +83,7 @@ async function buildReport(from, to) {
       doneRate: percent(viewingStatus.done, viewingTotal),
       byAgent,
     },
+    daily: dailyRows.map((r) => ({ day: r._id, total: r.total, done: r.done })),
     opportunities: {
       byStage: countBy(stageRows, STAGES),
       closedInPeriod: closedCount,
