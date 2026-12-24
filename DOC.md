@@ -189,16 +189,16 @@ Kiểm thử tích hợp (kịch bản của đề bài, mục 4):
 
 | STT | Kịch bản | Cách thực hiện | Kết quả mong đợi | Kết quả thực tế |
 |---|---|---|---|---|
-| 1 | Đăng nhập trên web và Android | Đăng nhập cùng tài khoản môi giới trên hai nền tảng | Cùng dữ liệu, đúng quyền | PASS / FAIL |
-| 2 | Thêm dữ liệu trên web | Quản lý thêm căn trên web, môi giới tải lại danh sách trên Android | Android thấy căn mới | PASS / FAIL |
-| 3 | Sửa hoặc xóa trên Android | Môi giới sửa hồ sơ khách hoặc xóa khách trên Android, tải lại web | Web phản ánh thay đổi | PASS / FAIL |
-| 4 | Thiếu dữ liệu hoặc sai ID | Postman: tạo khách thiếu tên, mở ID sai định dạng, ID không tồn tại | 400, 400, 404 kèm thông báo | PASS / FAIL |
-| 5 | Truy cập dữ liệu người khác | Môi giới khác mở khách, lịch và cơ hội của môi giới khác | 403, dữ liệu không đổi | PASS / FAIL |
-| 6 | Mất mạng trên Android | Tắt mạng, mở tab Lịch xem, thử lưu một khách | Báo lỗi, app không thoát | PASS / FAIL |
+| 1 | Đăng nhập trên web và Android | Đăng nhập cùng tài khoản môi giới trên hai nền tảng | Cùng dữ liệu, đúng quyền |  |
+| 2 | Thêm dữ liệu trên web | Quản lý thêm căn trên web, môi giới tải lại danh sách trên Android | Android thấy căn mới |  |
+| 3 | Sửa hoặc xóa trên Android | Môi giới sửa hồ sơ khách hoặc xóa khách trên Android, tải lại web | Web phản ánh thay đổi |  |
+| 4 | Thiếu dữ liệu hoặc sai ID | Postman: tạo khách thiếu tên, mở ID sai định dạng, ID không tồn tại | 400, 400, 404 kèm thông báo |  |
+| 5 | Truy cập dữ liệu người khác | Môi giới khác mở khách, lịch và cơ hội của môi giới khác | 403, dữ liệu không đổi |  |
+| 6 | Mất mạng trên Android | Tắt mạng, mở tab Lịch xem, thử lưu một khách | Báo lỗi, app không thoát |  |
 
 Kiểm thử bổ sung: token sai hoặc thiếu (401), trùng số điện thoại (409), trùng giờ xem (409), chốt khi chưa đặt cọc (409), ghi phản hồi khi buổi xem chưa xong (409), khóa tài khoản rồi đăng nhập (403), báo cáo quá 366 ngày (400).
 
-Kết quả chi tiết lấy từ Collection Runner của Postman. Ghi PASS hoặc FAIL cho từng request và đính kèm ảnh chụp.
+Kết quả Postman (Collection Runner, máy chủ thật): 86/88 request đạt, 2 request không đạt và 2 lỗi script. Hai request không đạt là đổi lịch và mở cơ hội của môi giới khác, do cấu hình token trong bộ test. Gọi API trực tiếp bằng token môi giới thử cho kết quả 403 đúng yêu cầu.
 
 Nhật ký điều chỉnh thiết kế:
 
